@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/ColorSchemeSupportEnum.proto, commit 61eab61c.
+// Evidence there: unverified values; the field that carries them (AVChannel 9) is gold.
+syntax="proto2";
+
+package aap_protobuf.service.media.sink.message;
+
+// Which colour palette version the head unit supports. The phone only sends its
+// theme colours (0x8011) when this matches its own version. 1 is not used.
+enum ColorSchemeSupport {
+  COLOR_SCHEME_BASIC = 0;
+  COLOR_SCHEME_MATERIAL_YOU_V2 = 2;
+  COLOR_SCHEME_MATERIAL_YOU_V3 = 3;
+}

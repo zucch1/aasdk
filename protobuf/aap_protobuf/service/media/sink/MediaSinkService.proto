@@ -6,6 +6,7 @@ import "aap_protobuf/service/media/shared/message/AudioConfiguration.proto";
 import "aap_protobuf/service/media/sink/message/VideoConfiguration.proto";
 import "aap_protobuf/service/media/sink/message/DisplayType.proto";
 import "aap_protobuf/service/media/sink/message/KeyCode.proto";
+import "aap_protobuf/service/media/sink/message/ColorSchemeSupport.proto";
 
 package aap_protobuf.service.media.sink;
 
@@ -19,4 +20,6 @@ message MediaSinkService
     optional uint32 display_id = 6;
     optional message.DisplayType display_type = 7;
     optional message.KeyCode initial_content_keycode = 8;
+    // From Open Android Auto (field gold, values unverified). Main display only.
+    optional message.ColorSchemeSupport color_scheme_support = 9;
 }

@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/AdditionalVideoConfigData.proto, commit 61eab61c.
+// Evidence there: silver (phone app analysis, several versions; no capture).
+syntax="proto2";
+
+package aap_protobuf.service.media.shared.message;
+
+// Same wire shape as Insets, but the phone treats it as a separate type.
+message UiElementPosition {
+  optional uint32 top = 1;
+  optional uint32 bottom = 2;
+  optional uint32 left = 3;
+  optional uint32 right = 4;
+}

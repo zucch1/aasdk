@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/AdditionalVideoConfigData.proto, commit 61eab61c.
+// Evidence there: silver (phone app analysis, several versions; no capture).
+syntax="proto2";
+
+package aap_protobuf.service.media.shared.message;
+
+enum ResizeActionType {
+  ACTION_UNKNOWN = 0;
+  ACTION_RESIZE_TO_SMALLER = 1;
+  ACTION_RESIZE_TO_LARGER = 2;
+}
+
+message ResizeAction {
+  optional ResizeActionType action = 1;
+}

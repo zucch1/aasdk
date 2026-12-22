@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/AdditionalVideoConfigData.proto, commit 61eab61c.
+// Evidence there: silver (phone app analysis, several versions; no capture).
+syntax="proto2";
+
+import "aap_protobuf/service/media/shared/message/UiElementPosition.proto";
+
+package aap_protobuf.service.media.shared.message;
+
+message DisplayCornerRadii {
+  optional uint32 top_left = 1;
+  optional uint32 top_right = 2;
+  optional uint32 bottom_left = 3;
+  optional uint32 bottom_right = 4;
+}
+
+// The phone accepts 1 to 3; what each one stands for is not known.
+enum NativeUiElementType {
+  NATIVE_UI_ELEMENT_UNKNOWN = 0;
+  NATIVE_UI_ELEMENT_TYPE_1 = 1;
+  NATIVE_UI_ELEMENT_TYPE_2 = 2;
+  NATIVE_UI_ELEMENT_TYPE_3 = 3;
+}
+
+message NativeUiElement {
+  optional UiElementPosition position = 1;
+  optional NativeUiElementType element_type = 2;
+}
+
+message BlendedUiConfig {
+  optional DisplayCornerRadii corner_radii = 1;
+  repeated NativeUiElement native_ui_elements = 2;
+}
