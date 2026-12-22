@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/UiConfigRequestMessage.proto, commit 61eab61c.
+// Evidence there: bronze (phone app analysis; no capture).
+syntax="proto2";
+
+package aap_protobuf.service.media.video.message;
+
+// Phone -> head unit, message 0x8011: the phone's theme colours.
+// Not UpdateUiConfigRequest (0x8009/0x800A), which carries margins and light/dark.
+message UiConfigValue {
+  optional uint32 value = 1;  // ARGB, for example 0xFF6750A4
+}
+
+message UiConfigEntry {
+  optional string key = 1;  // colour name, for example "primary"
+  oneof value {
+    UiConfigValue config_value = 2;
+  }
+}
+
+message UiConfigData {
+  repeated UiConfigEntry primary_configs = 1;    // light mode
+  repeated UiConfigEntry secondary_configs = 2;  // dark mode
+}
+
+message UiConfigRequest {
+  optional UiConfigData config = 1;
+}

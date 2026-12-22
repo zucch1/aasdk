@@ -2,6 +2,10 @@ syntax="proto2";
 
 import "aap_protobuf/service/media/shared/message/UiTheme.proto";
 import "aap_protobuf/service/media/shared/message/Insets.proto";
+import "aap_protobuf/service/media/shared/message/UiElement.proto";
+import "aap_protobuf/service/media/shared/message/ResizeAction.proto";
+import "aap_protobuf/service/media/shared/message/MarginConfig.proto";
+import "aap_protobuf/service/media/shared/message/BlendedUiConfig.proto";
 
 package aap_protobuf.service.media.shared.message;
 
@@ -10,4 +14,10 @@ message UiConfig {
   optional Insets content_insets = 2;
   optional Insets stable_content_insets = 3;
   optional UiTheme ui_theme = 4;
+  // 5-8 are from Open Android Auto (silver, no capture). The phone reads 5 only
+  // when the head unit asks for protocol 4.3 or later.
+  repeated UiElement hidden_ui_elements = 5;
+  repeated ResizeAction resize_actions = 6;
+  repeated MarginConfig margin_configs = 7;
+  optional BlendedUiConfig blended_ui_config = 8;
 }

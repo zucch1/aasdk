@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Wire layout from Open Android Auto (https://github.com/mrmees/open-android-auto),
+// oaa/video/UpdateHuUiConfigResponse.proto, commit 61eab61c.
+// Evidence there: unverified (phone app log strings; no capture).
+syntax="proto2";
+
+package aap_protobuf.service.media.video.message;
+
+enum ThemingTokensStatus {
+  THEMING_TOKENS_ERROR = 0;
+  THEMING_TOKENS_ACCEPTED = 1;
+  THEMING_TOKENS_REJECTED = 2;
+}
+
+// Head unit -> phone, message 0x8012: the answer to UiConfigRequest.
+message UpdateHuUiConfigResponse {
+  optional ThemingTokensStatus status = 1;
+}
